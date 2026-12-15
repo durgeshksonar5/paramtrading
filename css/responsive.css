@@ -1,0 +1,243 @@
+/* ==========================================================================
+   PARAM TEXTILE — Comprehensive Responsive Breakpoints
+   Tested & tuned for: 320px, 360px, 375px, 390px, 414px, 480px,
+   768px, 820px, 1024px, 1280px, 1366px, 1440px, 1920px
+   ========================================================================== */
+
+/* Large Desktop (1536px+) */
+@media (min-width: 1536px) {
+  :root {
+    --container-max: 1420px;
+  }
+}
+
+/* Laptop & Compact Desktop (max 1199px) */
+@media (max-width: 1199px) {
+  .range-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .range-cta-card {
+    grid-column: 1 / -1;
+  }
+
+  .range-cta-card__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 560px;
+  }
+}
+
+/* Tablet Landscape / Small Laptop (max 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 74px;
+  }
+
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .grid-4,
+  .range-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .range-cta-card {
+    grid-column: 1 / -1;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split-layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .split-layout--reverse .split-layout__media {
+    order: 0;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .linen-export-block,
+  .linen-guides-grid,
+  .tech-specs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .linen-export-media {
+    position: static;
+  }
+
+  .modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .linen-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .linen-gallery__side {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+/* Mobile & Portrait Tablet (max 767px) */
+@media (max-width: 767px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .range-grid,
+  .range-cta-card__features {
+    grid-template-columns: 1fr;
+  }
+
+  .range-cta-card {
+    grid-column: span 1;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 82vh;
+    padding-bottom: 2.75rem;
+  }
+
+  .hero__tagline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+  }
+
+  .filter-mobile-trigger {
+    display: inline-flex;
+  }
+
+  .filter-controls {
+    display: none;
+    grid-template-columns: 1fr;
+    margin-top: 0.75rem;
+  }
+
+  .filter-controls.is-open {
+    display: grid;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.25rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-card__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .linen-gallery__side {
+    grid-template-columns: 1fr;
+  }
+
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .whatsapp-float__label {
+    display: none;
+  }
+}
+
+/* Small Mobile (320px - 479px) */
+@media (max-width: 479px) {
+  :root {
+    --header-height: 68px;
+    --gutter: 1rem;
+  }
+
+  .brand-logo {
+    gap: 0.4rem;
+  }
+
+  .brand-logo__monogram {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-logo__wordmark {
+    width: 104px;
+    height: 36px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .swatch-item {
+    padding: 0.6rem;
+    gap: 0.55rem;
+  }
+
+  .swatch-circle {
+    width: 22px;
+    height: 22px;
+  }
+
+  .swatch-name {
+    font-size: 0.78rem;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .product-card__specs {
+    grid-template-columns: 1fr;
+  }
+}

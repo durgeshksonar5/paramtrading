@@ -1,0 +1,24 @@
+# PARAM Textile — Apache / LiteSpeed Hosting Configuration
+# Only active on Apache or LiteSpeed servers with AllowOverride enabled.
+# For Netlify/Vercel/Cloudflare Pages, use platform-native routing rules instead.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Enforce HTTPS and canonical www host when SSL is active on production domain
+  # Uncomment after SSL certificate is verified on www.pparam.com:
+  # RewriteCond %{HTTPS} off [OR]
+  # RewriteCond %{HTTP_HOST} !^www\.pparam\.com$ [NC]
+  # RewriteRule ^(.*)$ https://www.pparam.com/$1 [L,R=301]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

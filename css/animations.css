@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PARAM TEXTILE — Animations & Motion States
+   Graceful fallback: content is always visible if JS/GSAP fails or reduced-motion is set.
+   ========================================================================== */
+
+/* Clip-path reveal container */
+.reveal-media {
+  overflow: hidden;
+}
+
+.reveal-media img {
+  will-change: transform;
+}
+
+/* Subtle hover lift for cards */
+.card-hover {
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .card-hover:hover .media-frame img {
+    transform: scale(1.035);
+  }
+}
+
+/* Editorial underline link animation */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  padding-bottom: 4px;
+}
+
+.link-editorial::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-crimson-dark);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
+.link-editorial:hover::after {
+  transform: scaleX(0.35);
+}
+
+/* Spinner for form submitting state */
+@keyframes param-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: param-spin 0.7s linear infinite;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+
+  .card-hover:hover .media-frame img {
+    transform: none;
+  }
+}
